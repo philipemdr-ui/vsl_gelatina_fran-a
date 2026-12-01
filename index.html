@@ -1993,6 +1993,114 @@ src="https://www.facebook.com/tr?id=1082823524772850&ev=PageView&noscript=1"
 <!-- End Meta Pixel Code -->
 </head>
 <body>
+<!-- ============ QUIZ (antes do vídeo) ============ -->
+<style>
+#grq{position:fixed;inset:0;z-index:2147483000;background:radial-gradient(120% 70% at 50% 0%,#3a0d19 0%,#0b0b0d 60%);color:#fff;font-family:Roboto,Helvetica,Arial,sans-serif;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#grq *{box-sizing:border-box}
+#grq .in{max-width:560px;margin:0 auto;padding:18px 18px 40px;min-height:100%;display:flex;flex-direction:column}
+#grq .top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+#grq .back{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font-size:20px;line-height:1;cursor:pointer;flex-shrink:0;visibility:hidden}
+#grq .back.on{visibility:visible}
+#grq .bar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+#grq .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#FF6B88,#F0264F);transition:width .4s ease}
+#grq .cnt{font-size:13px;font-weight:700;color:#ffb3c2;min-width:34px;text-align:right}
+#grq .badge{display:inline-block;align-self:center;margin:18px 0 6px;padding:6px 12px;border-radius:99px;background:rgba(240,38,79,.16);border:1px solid rgba(240,38,79,.45);color:#ffb3c2;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+#grq h2{font-size:clamp(23px,6.4vw,30px);line-height:1.2;font-weight:800;text-align:center;margin:12px 0 8px}
+#grq .sub{text-align:center;color:#c9c3c6;font-size:15.5px;line-height:1.5;margin:0 0 20px}
+#grq .opts{display:grid;gap:12px}
+#grq .opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px 16px;border-radius:16px;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font-size:17px;font-weight:600;line-height:1.3;cursor:pointer;transition:transform .12s,border-color .2s,background .2s;font-family:inherit}
+#grq .opt:hover{border-color:rgba(240,38,79,.7)}
+#grq .opt:active{transform:scale(.985)}
+#grq .opt.sel{border-color:#F0264F;background:rgba(240,38,79,.18)}
+#grq .opt .e{font-size:24px;width:30px;text-align:center;flex-shrink:0}
+#grq .step{animation:grqIn .35s ease}
+@keyframes grqIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#grq .load{margin:40px auto 0;text-align:center}
+#grq .ring{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;border:5px solid rgba(255,255,255,.12);border-top-color:#F0264F;animation:grqSpin 1s linear infinite}
+@keyframes grqSpin{to{transform:rotate(360deg)}}
+#grq .load p{color:#e8e2e4;font-size:16px;margin:8px 0}
+#grq .res{background:#fff;color:#1b1418;border-radius:22px;padding:22px 18px;margin-top:6px;box-shadow:0 30px 60px -30px rgba(240,38,79,.6)}
+#grq .res h3{font-size:22px;line-height:1.25;margin:0 0 10px;font-weight:800;text-align:center}
+#grq .res p{font-size:16px;line-height:1.55;color:#3b3236;margin:0 0 14px}
+#grq .rows{display:grid;gap:8px;margin:0 0 16px}
+#grq .row{display:flex;justify-content:space-between;gap:12px;padding:11px 13px;border-radius:12px;background:#fff1f4;font-size:14.5px}
+#grq .row span{color:#6b5d61}
+#grq .row b{color:#1b1418;text-align:right}
+#grq .go{display:block;width:100%;border:0;cursor:pointer;padding:18px 16px;border-radius:99px;background:linear-gradient(135deg,#FF6B88,#F0264F 50%,#C81E4A);color:#fff;font-size:18px;font-weight:800;letter-spacing:.2px;font-family:inherit;box-shadow:0 14px 30px -10px rgba(240,38,79,.7);animation:grqP 2.2s infinite}
+@keyframes grqP{0%,100%{box-shadow:0 14px 30px -10px rgba(240,38,79,.7),0 0 0 0 rgba(240,38,79,.4)}50%{box-shadow:0 14px 30px -10px rgba(240,38,79,.7),0 0 0 12px rgba(240,38,79,0)}}
+#grq .res .note{font-size:13px;color:#8a7d82;text-align:center;margin:16px 0 0}
+#grq .warn{font-size:14px;background:#fff8e6;border:1px solid #f5d98b;border-radius:12px;padding:10px 12px;color:#4a3b12;margin:0 0 14px}
+#grq .foot{margin-top:auto;padding-top:26px;text-align:center;font-size:12px;color:#7d7579}
+@media (prefers-reduced-motion:reduce){#grq .step,#grq .go{animation:none}}
+html.grq-lock,html.grq-lock body{overflow:hidden!important}
+</style>
+<div id="grq" role="dialog" aria-modal="true" aria-label="Questionnaire"><div class="in">
+  <div class="top"><button type="button" class="back" id="grqBack" aria-label="Question précédente">‹</button><div class="bar"><i id="grqBar"></i></div><div class="cnt" id="grqCnt">1/6</div></div>
+  <div id="grqBody"></div>
+  <p class="foot">Vos réponses restent anonymes. 6 questions · moins d'une minute.</p>
+</div></div>
+<script>
+(function(){
+  var Q=[
+    {k:"age",q:"Quel âge avez-vous ?",s:"Le protocole a été pensé pour une période précise de la vie d'une femme.",o:[["🌱","Moins de 40 ans"],["🌸","40 à 49 ans"],["🌺","50 à 59 ans"],["🌷","60 ans et plus"]]},
+    {k:"goal",q:"Quel est votre objectif principal ?",s:"Choisissez celui qui compte le plus pour vous aujourd'hui.",o:[["👗","Perdre du poids, surtout au niveau du ventre"],["🍫","Arrêter de grignoter et de craquer sur le sucré"],["⚡","Retrouver de l'énergie au quotidien"],["🪞","Me sentir bien dans mon corps et mes vêtements"]]},
+    {k:"kg",q:"Combien de kilos aimeriez-vous perdre ?",s:"Une estimation suffit.",o:[["🎯","Moins de 5 kg"],["📉","Entre 5 et 10 kg"],["💪","Entre 10 et 20 kg"],["🔥","Plus de 20 kg"]]},
+    {k:"tried",q:"Qu'avez-vous déjà essayé ?",s:"Sans jugement : la plupart des femmes ont tout essayé.",o:[["🥗","Des régimes stricts"],["🏃‍♀️","Le sport ou la salle"],["💊","Des compléments ou des tisanes"],["🤷‍♀️","Rien de vraiment sérieux"]]},
+    {k:"crave",q:"À quel moment craquez-vous le plus ?",s:"C'est souvent là que tout se joue.",o:[["☕","L'après-midi"],["🌙","Le soir, après le dîner"],["🔁","Toute la journée, entre les repas"],["🙂","Je ne craque pas vraiment"]]},
+    {k:"time",q:"Combien de temps pouvez-vous y consacrer par jour ?",s:"Soyez honnête : c'est ce qui rend un rituel durable.",o:[["⏱️","5 minutes"],["⏰","10 minutes"],["🕰️","15 minutes ou plus"]]}
+  ];
+  var A={},i=0,root=document.documentElement,box=document.getElementById("grqBody"),bar=document.getElementById("grqBar"),cnt=document.getElementById("grqCnt"),back=document.getElementById("grqBack");
+  function px(n,o){try{if(window.fbq)fbq("trackCustom",n,o||{});}catch(e){}}
+  function done(){try{return localStorage.getItem("gr_quiz_ok")==="1";}catch(e){return false;}}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function draw(){
+    var q=Q[i];bar.style.width=(i/Q.length*100)+"%";cnt.textContent=(i+1)+"/"+Q.length;back.classList.toggle("on",i>0);
+    var h='<div class="step">'+(i===0?'<div style="text-align:center"><span class="badge">Avant de regarder la vidéo</span></div>':'')+'<h2>'+esc(q.q)+'</h2><p class="sub">'+esc(q.s)+'</p><div class="opts">';
+    q.o.forEach(function(o,n){h+='<button type="button" class="opt'+(A[q.k]===o[1]?' sel':'')+'" data-n="'+n+'"><span class="e">'+o[0]+'</span><span>'+esc(o[1])+'</span></button>';});
+    box.innerHTML=h+'</div></div>';
+    [].forEach.call(box.querySelectorAll(".opt"),function(b){b.onclick=function(){pick(+b.getAttribute("data-n"),b);};});
+    var g=document.getElementById("grq");if(g)g.scrollTop=0;
+  }
+  function pick(n,b){
+    var q=Q[i];A[q.k]=q.o[n][1];[].forEach.call(box.querySelectorAll(".opt"),function(x){x.classList.remove("sel");});b.classList.add("sel");
+    if(i===0)px("QuizStart");
+    setTimeout(function(){if(i<Q.length-1){i++;draw();}else analyse();},260);
+  }
+  back.onclick=function(){if(i>0){i--;draw();}};
+  function analyse(){
+    bar.style.width="100%";cnt.textContent="✓";back.classList.remove("on");
+    box.innerHTML='<div class="step load"><div class="ring"></div><p id="grqL">Analyse de vos réponses…</p></div>';
+    var m=["Analyse de vos réponses…","Comparaison avec les profils similaires…","Préparation de votre accès à la vidéo…"],k=0;
+    var t=setInterval(function(){k++;var l=document.getElementById("grqL");if(k<m.length&&l)l.textContent=m[k];else{clearInterval(t);result();}},1100);
+  }
+  function result(){
+    var young=A.age==="Moins de 40 ans";
+    var h='<div class="step res"><h3>Merci ! Votre profil est prêt 🌸</h3>'
+      +(young?'<p class="warn">La vidéo s\'adresse avant tout aux femmes de 40 ans et plus. Vous pouvez la regarder, mais elle n\'a pas été pensée pour votre tranche d\'âge.</p>':'')
+      +'<div class="rows">'
+      +'<div class="row"><span>Votre objectif</span><b>'+esc(A.goal)+'</b></div>'
+      +'<div class="row"><span>Moment le plus difficile</span><b>'+esc(A.crave)+'</b></div>'
+      +'<div class="row"><span>Temps disponible</span><b>'+esc(A.time)+' par jour</b></div>'
+      +'</div>'
+      +'<p>D\'après vos réponses, la vidéo ci-dessous vous concerne directement. Elle explique le <b>rituel de la Gélatine Rose</b> étape par étape, avec des ingrédients du supermarché.</p>'
+      +'<p><b>Regardez-la jusqu\'au bout :</b> la méthode complète est présentée à la fin.</p>'
+      +'<button type="button" class="go" id="grqGo">▶ REGARDER LA VIDÉO</button>'
+      +'<p class="note">Les résultats varient d\'une personne à l\'autre.</p></div>';
+    box.innerHTML=h;document.getElementById("grqGo").onclick=finish;
+    px("QuizComplete",{age:A.age,goal:A.goal,kg:A.kg});
+  }
+  function finish(){
+    try{localStorage.setItem("gr_quiz_ok","1");}catch(e){}
+    var g=document.getElementById("grq");if(g)g.remove();root.classList.remove("grq-lock");
+    if(window.grLoadVideo)window.grLoadVideo();
+    window.scrollTo(0,0);
+  }
+  if(done()){var g=document.getElementById("grq");if(g)g.remove();window.__grqSkip=true;return;}
+  root.classList.add("grq-lock");draw();
+})();
+</script>
+<!-- ============ FIM DO QUIZ ============ -->
+
 <div class="a-b-cont">
 <div class="atomicat-container-72457f4 a-s-d-v0bwmn a-b-o-cont a-b-o-cont--legacy-margin">
 <style>
@@ -2155,7 +2263,7 @@ src="https://www.facebook.com/tr?id=1082823524772850&ev=PageView&noscript=1"
                                                                 }
                                                             </style>
 <div class="a-video atomicat-video a-s-d-p8xbbf atomicat-element-container-d58a8db a-video-d58a8db a-r a-e-cont">
-<div style="aspect-ratio:1.77777"><vturb-smartplayer id="vid-6b0c87d8a47963b956901c86" style="display: block; margin: 0 auto; width: 100%; "><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/4975771a-9311-426c-890f-8695051bfc3d/players/6b0c87d8a47963b956901c86/v4/player.js", s.async=!0,document.head.appendChild(s); </script> 
+<div style="aspect-ratio:1.77777"><vturb-smartplayer id="vid-6b0c87d8a47963b956901c86" style="display: block; margin: 0 auto; width: 100%; "><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer> <script type="text/javascript"> window.grLoadVideo=function(){if(window.__grV)return;window.__grV=1;var s=document.createElement("script"); s.src="https://scripts.converteai.net/4975771a-9311-426c-890f-8695051bfc3d/players/6b0c87d8a47963b956901c86/v4/player.js", s.async=!0,document.head.appendChild(s);}; if(window.__grqSkip||!document.getElementById("grq"))window.grLoadVideo(); </script> 
 </div>
 </div>
 </div>
